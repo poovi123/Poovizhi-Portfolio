@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Simple, clean personal portfolio template" />
+  <title>Your Name — Portfolio</title>
+  <style>
+    /* ============== CSS RESET (trimmed) ============== */
+    *,*::before,*::after{box-sizing:border-box}
+    html:focus-within{scroll-behavior:smooth}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,"Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";line-height:1.6;-webkit-font-smoothing:antialiased;color:var(--text);background:var(--bg)}
+    img,picture,svg,video,canvas{max-width:100%;display:block}
+    input,button,textarea,select{font:inherit}
+
+    /* ============== THEME ============== */
+    :root{
+      --bg:#0b0f17;           /* page background */
+      --panel:#121826;        /* card/nav background */
+      --soft:#1b2437;         /* borders, subtle backgrounds */
+      --text:#f1f5f9;         /* primary text */
+      --muted:#9aa4b2;        /* secondary text */
+      --brand:#6ee7ff;        /* accent */
+      --brand-2:#a78bfa;      /* secondary accent */
+      --ring: 0 0 0 3px rgba(110,231,255,.35);
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(2,6,23,.35);
+    }
+    @media (prefers-color-scheme: light) {
+      :root{ --bg:#ffffff; --panel:#f8fafc; --soft:#eef2f7; --text:#0b1220; --muted:#475569; --brand:#0ea5e9; --brand-2:#7c3aed; --shadow:0 10px 30px rgba(2,6,23,.08); }
+    }
+
+    /* Utilities */
+    .container{width:min(1100px, 92%); margin-inline:auto}
+    .btn{display:inline-flex;gap:.6rem;align-items:center;border:1px solid transparent;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#0b1220;padding:.75rem 1rem;border-radius:999px;font-weight:600;text-decoration:none;box-shadow:var(--shadow)}
+    .btn:hover{filter:saturate(1.05) brightness(1.05)}
+    .tag{display:inline-block;padding:.25rem .6rem;border-radius:999px;background:var(--soft);color:var(--muted);font-size:.825rem}
+    .grid{display:grid;gap:1rem}
+
+    /* ============== NAVBAR ============== */
+    header{position:sticky; top:0; z-index:50; background:rgba(18,24,38,.7); backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid rgba(148,163,184,.15)}
+    nav{display:flex; align-items:center; justify-content:space-between; height:64px}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.3px}
+    .brand .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2)); box-shadow:0 0 0 4px rgba(110,231,255,.2)}
+    .nav-links{display:flex; gap:1rem}
+    .nav-links a{color:var(--muted); text-decoration:none; padding:.5rem .75rem; border-radius:999px}
+    .nav-links a:hover{background:var(--soft); color:var(--text)}
+
+    /* Mobile nav (CSS only) */
+    #nav-toggle{display:none}
+    .hamburger{display:none; cursor:pointer; padding:.5rem; border-radius:10px}
+    .hamburger:focus{outline:none; box-shadow:var(--ring)}
+    @media (max-width: 700px){
+      .nav-links{position:fixed; inset:64px 0 auto 0; background:var(--panel); flex-direction:column; padding:1rem; border-bottom:1px solid rgba(148,163,184,.15); transform:translateY(-120%); transition:.3s ease}
+      #nav-toggle:checked ~ .nav-links{transform:translateY(0)}
+      .hamburger{display:block}
+    }
+
+    /* ============== HERO ============== */
+    .hero{padding:6rem 0 3rem}
+    .hero-inner{display:grid; grid-template-columns: 1.1fr .9fr; gap:2rem; align-items:center}
+    .headline{font-size:clamp(2rem, 3.5vw + .5rem, 3.25rem); line-height:1.1; margin:0}
+    .sub{color:var(--muted); font-size:1.05rem}
+    .hero-card{background:linear-gradient(180deg,rgba(110,231,255,.12),transparent 30%), var(--panel); border:1px solid rgba(148,163,184,.15); border-radius:var(--radius); padding:1.25rem; box-shadow:var(--shadow)}
+    .hero-photo{aspect-ratio:1/1; border-radius:var(--radius); background:linear-gradient(135deg,var(--soft),transparent); display:grid; place-items:center; font-weight:700; color:var(--muted)}
+    @media (max-width: 900px){ .hero-inner{grid-template-columns:1fr} }
+
+    /* ============== SECTIONS ============== */
+    section{padding:3rem 0}
+    section h2{margin:0 0 1rem; font-size:1.75rem}
+    section p.lead{color:var(--muted); margin:.25rem 0 1.25rem}
+
+    /* About */
+    .about{background:linear-gradient(180deg,transparent, rgba(167,139,250,.04))}
+    .about .cards{grid-template-columns:repeat(3,1fr)}
+    .card{background:var(--panel); border:1px solid rgba(148,163,184,.15); border-radius:var(--radius); padding:1rem; box-shadow:var(--shadow)}
+    .card h3{margin:.25rem 0 .5rem; font-size:1.1rem}
+    .card p{color:var(--muted); margin:0}
+    @media (max-width: 900px){ .about .cards{grid-template-columns:1fr;}}
+
+    /* Projects */
+    .projects .items{grid-template-columns: repeat(2, 1fr)}
+    .project{display:grid; gap:.75rem; background:var(--panel); border:1px solid rgba(148,163,184,.15); border-radius:var(--radius); padding:1rem; transition:.2s transform, .2s box-shadow}
+    .project:hover{transform:translateY(-3px); box-shadow:0 20px 45px rgba(2,6,23,.35)}
+    .project .meta{display:flex; gap:.5rem; flex-wrap:wrap}
+    .project a{color:var(--text)}
+    @media (max-width: 900px){ .projects .items{grid-template-columns:1fr} }
+
+    /* Skills */
+    .skills .cloud{display:flex; flex-wrap:wrap; gap:.5rem}
+
+    /* Contact */
+    .contact .panel{display:grid; gap:1rem; background:var(--panel); border:1px solid rgba(148,163,184,.15); border-radius:var(--radius); padding:1rem}
+    .field{display:grid; gap:.35rem}
+    .field label{color:var(--muted); font-size:.95rem}
+    .field input,.field textarea{border:1px solid rgba(148,163,184,.25); background:var(--soft); color:var(--text); border-radius:12px; padding:.75rem}
+    .field input:focus,.field textarea:focus{outline:none; box-shadow:var(--ring); border-color:transparent}
+
+    /* Footer */
+    footer{padding:2.5rem 0; border-top:1px solid rgba(148,163,184,.15); color:var(--muted)}
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">Skip to content</a>
+  <header>
+    <div class="container">
+      <nav aria-label="Primary">
+        <div class="brand" aria-label="Home">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Your Name</span>
+        </div>
+        <input type="checkbox" id="nav-toggle" aria-label="Toggle navigation" />
+        <label class="hamburger" for="nav-toggle" aria-hidden="true">☰</label>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+          <a class="btn" href="#" download>Download Résumé</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-card">
+          <p class="tag" aria-label="Role">Full‑Stack Developer</p>
+          <h1 class="headline">Hi, I’m <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent">Your Name</span>. I build fast, accessible web apps.</h1>
+          <p class="sub">Short intro line about your experience and what problems you love solving. Keep it crisp, ~2 sentences max.</p>
+          <div style="display:flex; gap:.75rem; flex-wrap:wrap; margin-top:.5rem">
+            <a class="btn" href="#projects" aria-label="View projects">View Projects →</a>
+            <a class="btn" style="background:transparent;border:1px solid rgba(148,163,184,.35);color:var(--text)" href="#contact">Contact Me</a>
+          </div>
+        </div>
+        <div class="hero-photo" aria-label="Profile photo placeholder">
+          {/* Replace with an <img src="your-photo.jpg" alt="Your Name headshot" class="hero-photo" /> */}
+          Your Photo
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <div class="container">
+        <h2>About</h2>
+        <p class="lead">2–3 lines about your background, domain focus, and what you’re looking for.</p>
+        <div class="grid cards">
+          <article class="card">
+            <h3>Experience</h3>
+            <p>Technical Trainer @ Tap Academy (2023—Present). Mentored students in Java, SQL, Spring Boot.</p>
+          </article>
+          <article class="card">
+            <h3>Education</h3>
+            <p>B.Tech in ECE — St. John’s (Year). Projects in deep learning & HFSS.</p>
+          </article>
+          <article class="card">
+            <h3>Highlights</h3>
+            <p>Built <strong>3+</strong> production‑ready apps • Led <strong>workshops</strong> • <strong>Open‑source</strong> contributor.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="projects">
+      <div class="container">
+        <h2>Projects</h2>
+        <p class="lead">A few things I’ve shipped recently.</p>
+        <div class="grid items">
+          <article class="project">
+            <header>
+              <h3><a href="#">Medicinal Plant Detection (DL)</a></h3>
+              <div class="meta">
+                <span class="tag">Python</span>
+                <span class="tag">TensorFlow</span>
+                <span class="tag">Flask</span>
+              </div>
+            </header>
+            <p class="muted">Trained CNN to classify medicinal plants and served predictions via Flask API with caching & batching.</p>
+            <a class="btn" style="width:max-content" href="#">View Code</a>
+          </article>
+
+          <article class="project">
+            <header>
+              <h3><a href="#">HFSS Antenna Simulation</a></h3>
+              <div class="meta">
+                <span class="tag">HFSS</span>
+                <span class="tag">RF</span>
+                <span class="tag">Python</span>
+              </div>
+            </header>
